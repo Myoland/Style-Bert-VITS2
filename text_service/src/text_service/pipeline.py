@@ -19,7 +19,7 @@ its end), and parity needs the same tensors.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Final, NamedTuple
 
@@ -119,9 +119,10 @@ def accent_phrases(g: G2PResult) -> list[tuple[list[tuple[str, int]], int]]:
     groups: list[list[tuple[str, int]]] = []
     current: list[tuple[str, int]] = []
     for index, (mora, tone) in enumerate(mora_tone_list):
-        if (index == 0 or (mora not in PUNCTUATIONS and mora_tone_list[index - 1][0] in PUNCTUATIONS)) and current:
-            groups.append(current)
-            current = []
+        if index == 0 or (mora not in PUNCTUATIONS and mora_tone_list[index - 1][0] in PUNCTUATIONS):
+            if current:
+                groups.append(current)
+                current = []
         current.append((mora, tone))
     if current:
         groups.append(current)
@@ -187,43 +188,6 @@ def given_phone_tone(phrases: list[tuple[list[tuple[str, int]], int]]) -> tuple[
     return [p for p, _ in phone_tone], [t for _, t in phone_tone]
 
 
-def given_tones_to_phone_tone(g: G2PResult, given_tones: Sequence[int]) -> tuple[list[str], list[int]]:
-    """Map caller-supplied per-mora 0/1 tones onto (given_phone, given_tone), bypassing accent_phrases().
-
-    Accepts either:
-      - one 0/1 tone per non-punctuation mora (punctuation slots get 0), or
-      - one 0/1 tone per entry of phone_tone2kata_tone() (including punctuation with 0).
-    Raises ValueError on out-of-range values or length mismatch.
-    """
-    if not given_tones:
-        raise ValueError("given_tones must not be empty")
-    for idx, t in enumerate(given_tones):
-        if isinstance(t, bool) or not isinstance(t, int) or t not in (0, 1):
-            raise ValueError(f"given_tones[{idx}] must be 0 or 1, got {t!r}")
-
-    mora_tone_list = phone_tone2kata_tone(list(zip(g.phones, g.tones, strict=False)))
-    total_count = len(mora_tone_list)
-    non_punct_count = sum(1 for kana, _ in mora_tone_list if kana not in PUNCTUATIONS)
-
-    if len(given_tones) == non_punct_count:
-        it = iter(given_tones)
-        kata_tone = [(kana, 0 if kana in PUNCTUATIONS else int(next(it))) for kana, _ in mora_tone_list]
-    elif len(given_tones) == total_count:
-        kata_tone = []
-        for (kana, _), t in zip(mora_tone_list, given_tones, strict=True):
-            if kana in PUNCTUATIONS and t != 0:
-                raise ValueError(f"given_tones punctuation slot {kana!r} must be 0, got {t}")
-            kata_tone.append((kana, int(t)))
-    else:
-        raise ValueError(
-            f"given_tones length mismatch: expected {non_punct_count} (non-punctuation moras) "
-            f"or {total_count} (including punctuation), got {len(given_tones)}"
-        )
-
-    phone_tone = kata_tone2phone_tone(kata_tone)
-    return [p for p, _ in phone_tone], [t for _, t in phone_tone]
-
-
 def _intersperse(lst: list[int], item: int) -> list[int]:
     # style_bert_vits2.models.commons.intersperse, which imports torch
     result = [item] * (len(lst) * 2 + 1)
@@ -249,24 +213,11 @@ class Frontend:
         # the Engine's call: use_jp_extra=True, use_nanairo=False, raise_yomi_error=False (the defaults)
         return G2PResult(*g2p(normalize_text(text), njd_hook=njd_hook))
 
-    def tokenize_assist(self, assist_text: str) -> NDArray[np.int64]:
-        """Normalize and tokenize an optional neutral reference sentence for downstream BERT anchor blending."""
-        g = self.g2p(assist_text.strip())
-        bert_text = "".join(g.sep_text)
-        return self.tokenizer(bert_text, return_tensors="np")["input_ids"][0].astype(np.int64)
-
-    def __call__(
-        self,
-        text: str,
-        njd_hook: NjdHook | None = None,
-        given_tones: Sequence[int] | None = None,
-    ) -> TextInput:
+    def __call__(self, text: str, njd_hook: NjdHook | None = None) -> TextInput:
         text = text.strip()
+        # 1 + 2: accent phrases and back
         g1 = self.g2p(text, njd_hook)
-        if given_tones is not None:
-            given_phone, given_tone = given_tones_to_phone_tone(g1, given_tones)
-        else:
-            given_phone, given_tone = given_phone_tone(accent_phrases(g1))
+        given_phone, given_tone = given_phone_tone(accent_phrases(g1))
 
         # 3: get_text_onnx / clean_text_with_given_phone_tone (Nanairo emoji are stripped for non-Nanairo models)
         text2 = normalize_nanairo_emoji_text(text)

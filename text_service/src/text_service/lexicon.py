@@ -41,6 +41,15 @@ _KANJI_NUM_MAP: dict[str, str] = {
     "何": "何",
 }
 
+# Hand-written fallback table for numeral+counter expressions whose kanji or Arabic-digit
+# surface forms are omitted from Kanjium (for example 10分/十分, 1行/一行, 3階/三階).
+# Accent nuclei follow standard Tokyo Japanese numeral+counter phonology (NHK日本語発音アクセント新辞典
+# counter appendix rules: pre-accented counters such as 分/本/個 drop on the numeral's last
+# non-moraic-nasal/geminate mora; 階 is heiban except 7階; 冊/匹 drop before the counter on
+# geminate numerals 1/6/8/10) and are cross-checked against matching Kanjium CC BY-SA 4.0
+# entries where present (for example 1時=2, 2時=1, 10日=0, 1人=2, 2人=3, 3人=3).
+# Used only when AccentLexicon.lookup_exact() finds no Kanjium entry (especially during GiNZA
+# homograph reading replacement in reading.py).
 _COUNTER_RULES: dict[str, dict[tuple[str, str], int]] = {
     "分": {
         ("1", "イップン"): 1,

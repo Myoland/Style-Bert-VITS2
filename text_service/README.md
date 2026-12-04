@@ -34,13 +34,10 @@ curl -s -H 'content-type: application/json' -d '{"text":"今日はいい天気�
 
 `POST /analyze` JSON: `text` (required, <= `MAX_TEXT_CHARS`), `add_blank` (the voice's `data.add_blank`, default true),
 `max_phonemes` (per chunk, default 900; longer text is split on sentence, then clause boundaries), `reading_correction`
-(GiNZA; default from config), `prosody_correction` (pitch-accent and auxiliary-chain repair; default from config),
-`accent_overrides` (optional list of `{surface, acc, occurrence?, reading?}` pitch-accent overrides), `given_tones`
-(optional explicit per-mora 0/1 tones for single-chunk requests), and optional `assist_text` / `assist_text_weight`
-(neutral reference sentence tokenized into `assist_bert_input_ids` for downstream BERT anchor blending, default weight
-0.2). Returns `chunks` (each: `text`, `norm_text`, `phonemes`, `tones`, `languages`, `word2ph`, `bert_input_ids`),
-`reading_correction` (off / applied / fallback), `reading_fixes`, `prosody_correction` (applied / off),
-`assist_bert_input_ids`, `assist_text_weight`, `frontend_ms`.
+(GiNZA; default from config), `prosody_correction` (Kanjium compound and standalone noun pitch-accent repair; default
+from config). Returns `chunks` (each: `text`, `norm_text`, `phonemes`, `tones`, `languages`, `word2ph`,
+`bert_input_ids`), `reading_correction` (off / applied / fallback), `reading_fixes`, `prosody_correction`
+(applied / off), `frontend_ms`.
 Errors: 422 (bad request), 413 (text too long), 503 (loading).
 `GET /health`: status, load time, GiNZA state.
 

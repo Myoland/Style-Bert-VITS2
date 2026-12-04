@@ -5,7 +5,7 @@ Compares three configurations on the exact same cases from tests/data/prosody_be
   - phase1_reading: Legacy Phase 1 GiNZA reading hook (old _replacement without Kanjium/counters
                     and without prefix trimming, no accent.py prosody pass)
   - phase2_prosody: Phase 2 reading.py (Kanjium + counter rules + prefix/suffix trimming)
-                    composed with accent.py (auxiliary chains + compounds/nouns)
+                    composed with accent.py (Kanjium compound and standalone noun accents)
 
 Usage:
     uv run python tools/bench_prosody.py [--json out.json]

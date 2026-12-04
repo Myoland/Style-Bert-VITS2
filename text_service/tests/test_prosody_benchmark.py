@@ -40,6 +40,9 @@ def test_benchmark_has_at_least_50_cases_and_all_categories() -> None:
     assert len(CASES) >= 50
     ids = [c["id"] for c in CASES]
     assert len(ids) == len(set(ids)), "duplicate benchmark case IDs"
+    assert all(isinstance(c.get("source"), str) and c["source"].strip() for c in CASES), (
+        "every benchmark case must cite an authoritative source"
+    )
     cats = {c["category"] for c in CASES}
     assert cats == {
         "minimal_pair_nouns",
