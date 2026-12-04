@@ -8,5 +8,6 @@
 !/text_service/pyproject.toml
 !/text_service/uv.lock
 !/text_service/README.md
+!/text_service/NOTICE
 !/text_service/src/
 **/__pycache__
