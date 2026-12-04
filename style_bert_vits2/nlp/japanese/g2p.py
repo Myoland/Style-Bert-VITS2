@@ -1,5 +1,6 @@
 import re
 import sys
+from collections.abc import Callable
 from typing import TypedDict
 
 from pyopenjtalk import NJDFeature, OpenJTalk
@@ -25,6 +26,7 @@ def g2p(
     use_nanairo: bool = False,
     raise_yomi_error: bool = False,
     jtalk: OpenJTalk | None = None,
+    njd_hook: Callable[[str, list[NJDFeature]], list[NJDFeature]] | None = None,
 ) -> tuple[list[str], list[int], list[int], list[str], list[str], list[str]]:
     """
     他で使われるメインの関数。`normalize_text()` で正規化された `norm_text` を受け取り、
@@ -43,6 +45,8 @@ def g2p(
         use_nanairo (bool, optional): Nanairo 専用の絵文字モーラを保持するかどうか。Defaults to False.
         raise_yomi_error (bool, optional): False の場合、読めない文字が「'」として発音される。Defaults to False.
         jtalk (OpenJTalk | None, optional): 未指定時は pyopenjtalk モジュール内部で保持されているインスタンスが自動的に利用される。
+        njd_hook (Callable[[str, list[NJDFeature]], list[NJDFeature]] | None, optional): run_frontend() の直後に
+            (norm_text, njd_features) を受け取り、編集した njd_features を返す関数 (読みの補正など)。Defaults to None.
 
     Returns:
         tuple[list[str], list[int], list[int], list[str], list[str], list[str]]:
@@ -88,6 +92,7 @@ def g2p(
                 use_nanairo=False,
                 raise_yomi_error=raise_yomi_error,
                 jtalk=jtalk,
+                njd_hook=njd_hook,
             )
             merged_phones.extend(segment_phones[1:-1])
             merged_tones.extend(segment_tones[1:-1])
@@ -119,6 +124,8 @@ def g2p(
 
     # OpenJTalk から NJDFeature のリストを取得
     njd_features = pyopenjtalk.run_frontend(norm_text, jtalk=jtalk)
+    if njd_hook is not None:
+        njd_features = njd_hook(norm_text, njd_features)
 
     # punctuation がすべて消えた、音素とアクセントのタプルのリスト（「ん」は「N」）
     phone_tone_list_wo_punct = __g2phone_tone_wo_punct(njd_features, jtalk=jtalk)
