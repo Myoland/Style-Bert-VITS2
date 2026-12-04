@@ -1,0 +1,12 @@
+# build context: the repository root (docker build -f text_service/Dockerfile .); only what the image needs
+*
+!/pyproject.toml
+!/README.md
+!/LICENSE
+!/LGPL_LICENSE
+!/style_bert_vits2/
+!/text_service/pyproject.toml
+!/text_service/uv.lock
+!/text_service/README.md
+!/text_service/src/
+**/__pycache__
