@@ -288,3 +288,4 @@ def test_api_assist_text_contract(settings) -> None:
         assert c.post("/analyze", json={"text": "雨", "assist_text": "   "}).status_code == 422
         assert c.post("/analyze", json={"text": "雨", "assist_text_weight": 0.2}).status_code == 422
         assert c.post("/analyze", json={"text": "雨", "assist_text": "テスト", "assist_text_weight": 1.5}).status_code == 422
+        assert c.post("/analyze", json={"text": "雨", "assist_text": "あ" * 600}).status_code == 422

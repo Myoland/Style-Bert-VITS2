@@ -38,6 +38,8 @@ def _mora_tone_str(inp) -> str:
 
 def test_benchmark_has_at_least_50_cases_and_all_categories() -> None:
     assert len(CASES) >= 50
+    ids = [c["id"] for c in CASES]
+    assert len(ids) == len(set(ids)), "duplicate benchmark case IDs"
     cats = {c["category"] for c in CASES}
     assert cats == {
         "minimal_pair_nouns",

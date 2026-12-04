@@ -57,7 +57,13 @@ class Analyzer:
         return self._pool.submit(self.chunks, text, add_blank, max_phonemes, njd_hook, given_tones)
 
     def submit_assist(self, assist_text: str) -> concurrent.futures.Future[list[int]]:
-        return self._pool.submit(lambda: self._frontends[True].tokenize_assist(assist_text).tolist())
+        def _tokenize() -> list[int]:
+            ids = self._frontends[True].tokenize_assist(assist_text)
+            if ids.size > BERT_MAX_TOKENS:
+                raise ValueError(f"assist_text exceeds {BERT_MAX_TOKENS} JP-BERT tokens (got {ids.size})")
+            return ids.tolist()
+
+        return self._pool.submit(_tokenize)
 
     def chunks(
         self,
