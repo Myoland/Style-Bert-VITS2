@@ -143,3 +143,35 @@ def test_hook_on_a_chunk_and_on_other_text(frontend) -> None:
     assert any(n["read"] == "ヒトケ" for n in hook(chunk, run_frontend(chunk)))
     other = normalize_text("別の文です。")
     assert hook(other, run_frontend(other)) == run_frontend(other)
+
+
+def test_ginza_homograph_and_counter_accents(frontend) -> None:
+    cases = [
+        ("バスで十分ほど行くと海が見える。", "十分", "ジュップン", 1),
+        ("この一行だけ読んでください。", "一行", "イチギョウ", 2),
+        ("何分の一ですか。", "何分", "ナンブン", 1),
+        ("三階の会議室へどうぞ。", "三階", "サンガイ", 0),
+    ]
+    for text, surface, expected_read, expected_acc in cases:
+        norm = normalize_text(text)
+        fixed, fixes = correct_njd(norm, run_frontend(norm), tokens(text))
+        fix = next(f for f in fixes if f.surface == surface)
+        assert fix.ginza_read == expected_read
+        assert fix.acc == expected_acc
+        assert any(n["string"] == surface and n["acc"] == expected_acc for n in fixed)
+
+
+def test_multi_node_span_preserves_unchanged_prefix_and_word2ph(frontend) -> None:
+    text = "鹿の角が落ちていた。"
+    norm = normalize_text(text)
+    toks = tokens(text)
+    fixed, fixes = correct_njd(norm, run_frontend(norm), toks)
+    assert [(n["string"], n["read"], n["acc"]) for n in fixed[:3]] == [
+        ("鹿", "シカ", 0),
+        ("の", "ノ", 1),
+        ("角", "ツノ", 2),
+    ]
+    assert len(fixes) == 1 and fixes[0].surface == "角" and fixes[0].acc == 2
+    g = frontend.g2p(text, njd_hook=make_hook(norm, toks))
+    assert g.sep_text[:3] == ["鹿", "の", "角"]
+    assert g.word2ph[1:4] == [4, 2, 4]
