@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sbv2-text-service"
+version = "0.1.0"
+description = "Japanese text frontend HTTP service on style_bert_vits2 (JP-Extra): text -> phonemes, tones, word2ph, JP-BERT ids; optional GiNZA reading correction"
+license = "AGPL-3.0-only"
+requires-python = ">=3.11,<3.12"
+# style-bert-vits2 is this fork's package (the repository root), installed without its torch / onnxruntime extras.
+# The pins are the AivisSpeech Engine reference's (AivisSpeech-Engine 38c52df, uv.lock).
+dependencies = [
+  "style-bert-vits2",
+  "pyopenjtalk-plus==0.4.1.post8",
+  "sudachipy==0.6.11",
+  "sudachidict-core==20260428",
+  "onnxruntime==1.26.0",          # pyopenjtalk-plus uses it for the 何 reading model (CPU only)
+  "transformers==5.8.0",
+  "tokenizers==0.22.2",
+  "e2k==0.6.2",
+  "jaconv==0.5.0",
+  "num2words==0.5.14",
+  "numpy==2.4.4",
+  "fastapi==0.136.1",
+  "pydantic==2.13.4",
+  "uvicorn==0.46.0",
+  "httpx==0.28.1",
+]
+
+[project.scripts]
+text-service = "text_service.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv.sources]
+style-bert-vits2 = { path = "..", editable = true }
+e2k = { git = "https://github.com/tsukumijima/e2k", rev = "9920754e15d8c96404bef0bd81d424352fb7a48b" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/text_service"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
