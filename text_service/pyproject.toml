@@ -40,6 +40,7 @@ e2k = { git = "https://github.com/tsukumijima/e2k", rev = "9920754e15d8c96404bef
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/text_service"]
+artifacts = ["src/text_service/data/*.tsv.gz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

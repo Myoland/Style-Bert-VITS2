@@ -9,6 +9,7 @@ import concurrent.futures
 import logging
 import time
 
+from text_service.accent import get_default_lexicon
 from text_service.config import Settings
 from text_service.dictionary import apply_default_dictionaries
 from text_service.pipeline import Frontend, NjdHook, TextInput, load_tokenizer
@@ -32,6 +33,7 @@ class Analyzer:
             apply_default_dictionaries(self.settings.dict_dir)
             load_tokenizer(str(self.settings.bert_dir))
             self._frontends = {blank: Frontend(add_blank=blank) for blank in (True, False)}
+            get_default_lexicon()
             self._frontends[True]("テストです。")  # warm up OpenJTalk and the tokenizer
 
         self._pool.submit(load).result()
@@ -43,12 +45,22 @@ class Analyzer:
         self.ready = False
         self._pool.shutdown(wait=True)
 
-    def submit(self, text: str, add_blank: bool, max_phonemes: int,
-               njd_hook: NjdHook | None = None) -> concurrent.futures.Future[list[TextInput]]:
+    def submit(
+        self,
+        text: str,
+        add_blank: bool,
+        max_phonemes: int,
+        njd_hook: NjdHook | None = None,
+    ) -> concurrent.futures.Future[list[TextInput]]:
         return self._pool.submit(self.chunks, text, add_blank, max_phonemes, njd_hook)
 
-    def chunks(self, text: str, add_blank: bool, max_phonemes: int,
-               njd_hook: NjdHook | None = None) -> list[TextInput]:
+    def chunks(
+        self,
+        text: str,
+        add_blank: bool,
+        max_phonemes: int,
+        njd_hook: NjdHook | None = None,
+    ) -> list[TextInput]:
         """The text split so that each chunk fits one synthesis call (JP-BERT <= 512 tokens, phonemes <=
         max_phonemes), and each chunk's inputs. Call from the worker thread (submit())."""
         fe = self._frontends[add_blank]

@@ -19,7 +19,7 @@ RUN uv sync --frozen --no-dev --no-editable --python /usr/local/bin/python3.11
 FROM python:3.11-slim-trixie
 RUN useradd --system --uid 10001 --home /nonexistent --shell /usr/sbin/nologin text
 COPY --from=build /opt/venv /opt/venv
-COPY LICENSE LGPL_LICENSE text_service/README.md /usr/share/doc/sbv2-text-service/
+COPY LICENSE LGPL_LICENSE text_service/NOTICE text_service/README.md /usr/share/doc/sbv2-text-service/
 ENV PATH=/opt/venv/bin:$PATH \
     TEXT_SERVICE_BERT_DIR=/models/jp-bert \
     TEXT_SERVICE_DICT_DIR=/models/dictionaries \

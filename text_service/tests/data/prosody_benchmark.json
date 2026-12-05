@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "mp_ame_rain",
+    "category": "minimal_pair_nouns",
+    "text": "雨が降る。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "雨 (rain) atamadaka 1",
+        "expected": "ア:1 メ:0 ガ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 雨 (アメ) acc=1"
+  },
+  {
+    "id": "mp_ame_candy",
+    "category": "minimal_pair_nouns",
+    "text": "飴を食べる。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "飴 (candy) heiban 0",
+        "expected": "ア:0 メ:1 オ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 飴 (アメ) acc=0"
+  },
+  {
+    "id": "mp_hashi_chopsticks",
+    "category": "minimal_pair_nouns",
+    "text": "箸で食べる。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "箸 (chopsticks) atamadaka 1",
+        "expected": "ハ:1 シ:0 デ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 箸 (ハシ) acc=1"
+  },
+  {
+    "id": "mp_hashi_bridge",
+    "category": "minimal_pair_nouns",
+    "text": "橋を渡る。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "橋 (bridge) odaka 2",
+        "expected": "ハ:0 シ:1 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 橋 (ハシ) acc=2"
+  },
+  {
+    "id": "mp_hashi_edge",
+    "category": "minimal_pair_nouns",
+    "text": "端を歩く。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "端 (edge) heiban 0",
+        "expected": "ハ:0 シ:1 オ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 端 (ハシ) acc=0"
+  },
+  {
+    "id": "mp_kaki_persimmon",
+    "category": "minimal_pair_nouns",
+    "text": "柿を食べる。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "柿 (persimmon) heiban 0",
+        "expected": "カ:0 キ:1 オ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 柿 (カキ) acc=0"
+  },
+  {
+    "id": "mp_kaki_oyster",
+    "category": "minimal_pair_nouns",
+    "text": "牡蠣を食べる。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "牡蠣 (oyster) atamadaka 1",
+        "expected": "カ:1 キ:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 牡蠣 (カキ) acc=1"
+  },
+  {
+    "id": "mp_hana_flower",
+    "category": "minimal_pair_nouns",
+    "text": "花が咲く。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "花 (flower) odaka 2",
+        "expected": "ハ:0 ナ:1 ガ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 花 (ハナ) acc=2"
+  },
+  {
+    "id": "mp_hana_nose",
+    "category": "minimal_pair_nouns",
+    "text": "鼻が高い。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "鼻 (nose) heiban 0",
+        "expected": "ハ:0 ナ:1 ガ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 鼻 (ハナ) acc=0"
+  },
+  {
+    "id": "mp_kami_god",
+    "category": "minimal_pair_nouns",
+    "text": "神を信じる。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "神 (god) atamadaka 1",
+        "expected": "カ:1 ミ:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 神 (カミ) acc=1"
+  },
+  {
+    "id": "mp_kami_paper",
+    "category": "minimal_pair_nouns",
+    "text": "紙を切る。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "紙 (paper) odaka 2",
+        "expected": "カ:0 ミ:1 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 紙 (カミ) acc=2"
+  },
+  {
+    "id": "mp_sake_salmon_vs_alcohol",
+    "category": "minimal_pair_nouns",
+    "text": "鮭を焼いて酒を飲む。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "鮭 (salmon) atamadaka 1",
+        "expected": "サ:1 ケ:0 オ:0"
+      },
+      {
+        "desc": "酒 (sake) heiban 0",
+        "expected": "サ:0 ケ:1 オ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 鮭 (サケ) acc=1; 酒 (サケ) acc=0"
+  },
+  {
+    "id": "mp_niji_2oclock",
+    "category": "minimal_pair_nouns",
+    "text": "二時に会う。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "二時 (2 o'clock) atamadaka 1",
+        "expected": "ニ:1 ジ:0 ニ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 二時 (ニジ) acc=1"
+  },
+  {
+    "id": "mp_niji_rainbow",
+    "category": "minimal_pair_nouns",
+    "text": "虹が出る。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "虹 (rainbow) heiban 0",
+        "expected": "ニ:0 ジ:1 ガ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 虹 (ニジ) acc=0"
+  },
+  {
+    "id": "mp_kumo_cloud",
+    "category": "minimal_pair_nouns",
+    "text": "雲が浮かぶ。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "雲 (cloud) Tokyo atamadaka 1",
+        "expected": "ク:1 モ:0 ガ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 雲 (クモ) acc=1"
+  },
+  {
+    "id": "mp_kumo_spider",
+    "category": "minimal_pair_nouns",
+    "text": "蜘蛛が歩く。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "蜘蛛 (spider) Tokyo atamadaka 1",
+        "expected": "ク:1 モ:0 ガ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 蜘蛛 (クモ) acc=1"
+  },
+  {
+    "id": "gh_juppun",
+    "category": "ginza_homographs_counters",
+    "text": "バスで十分ほど行くと海が見える。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "十分 (10 min) ジュップン acc=1",
+        "expected": "ジュ:1 ッ:0 プ:0 ン:0"
+      }
+    ],
+    "source": "Tokyo numeral+counter phonology (NHK counter rules): 十分 (ジュップン) acc=1"
+  },
+  {
+    "id": "gh_ichigyou",
+    "category": "ginza_homographs_counters",
+    "text": "この一行だけ読んでください。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "一行 (one line) イチギョウ acc=2",
+        "expected": "イ:0 チ:1 ギョ:0 ウ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 一行 (イチギョウ) acc=2"
+  },
+  {
+    "id": "gh_synth_tsuitachi",
+    "category": "ginza_homographs_counters",
+    "text": "一日に出発する。",
+    "ginza_source": "synthetic",
+    "ginza_tokens": [
+      [
+        "一日",
+        "ツイタチ",
+        "名詞,普通名詞,副詞可能"
+      ],
+      [
+        "に",
+        "ニ",
+        "助詞,格助詞,*"
+      ],
+      [
+        "出発",
+        "シュッパツ",
+        "名詞,普通名詞,サ変可能"
+      ],
+      [
+        "する",
+        "スル",
+        "動詞,非自立可能,*"
+      ],
+      [
+        "。",
+        "",
+        "補助記号,句点,*"
+      ]
+    ],
+    "checks": [
+      {
+        "desc": "一日 (1st of month) ツイタチ odaka 4",
+        "expected": "ツ:0 イ:1 タ:1 チ:1 ニ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 一日 (ツイタチ) acc=4"
+  },
+  {
+    "id": "gh_synth_namamono",
+    "category": "ginza_homographs_counters",
+    "text": "夏は生物に気をつける。",
+    "ginza_source": "synthetic",
+    "ginza_tokens": [
+      [
+        "夏",
+        "ナツ",
+        "名詞,普通名詞,副詞可能"
+      ],
+      [
+        "は",
+        "ハ",
+        "助詞,係助詞,*"
+      ],
+      [
+        "生物",
+        "ナマモノ",
+        "名詞,普通名詞,一般"
+      ],
+      [
+        "に",
+        "ニ",
+        "助詞,格助詞,*"
+      ],
+      [
+        "気",
+        "キ",
+        "名詞,普通名詞,一般"
+      ],
+      [
+        "を",
+        "ヲ",
+        "助詞,格助詞,*"
+      ],
+      [
+        "つける",
+        "ツケル",
+        "動詞,一般,*"
+      ],
+      [
+        "。",
+        "",
+        "補助記号,句点,*"
+      ]
+    ],
+    "checks": [
+      {
+        "desc": "生物 (raw food) ナマモノ acc=2",
+        "expected": "ナ:0 マ:1 モ:0 ノ:0 ニ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 生物 (ナマモノ) acc=2"
+  },
+  {
+    "id": "gh_shika_no_tsuno",
+    "category": "ginza_homographs_counters",
+    "text": "鹿の角が落ちていた。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "鹿の intact + 角 ツノ odaka 2",
+        "expected": "シ:0 カ:1 ノ:1 ツ:0 ノ:1 ガ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 角 (ツノ) acc=2; OpenJTalk 鹿の (シカノ) acc=0 preserved"
+  },
+  {
+    "id": "gh_sangai",
+    "category": "ginza_homographs_counters",
+    "text": "三階の会議室へどうぞ。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "三階 サンガイ heiban 0",
+        "expected": "サ:0 ン:1 ガ:1 イ:1 ノ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 三階 (サンガイ) acc=0"
+  },
+  {
+    "id": "gh_nanpun",
+    "category": "ginza_homographs_counters",
+    "text": "何分お待ちすればよいですか。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "何分 ナンプン acc=1",
+        "expected": "ナ:1 ン:0 プ:0 ン:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 何分 (ナンプン) acc=1"
+  },
+  {
+    "id": "gh_nanibun",
+    "category": "ginza_homographs_counters",
+    "text": "何分にも初めてのことですので。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "何分 ナニブン heiban 0",
+        "expected": "ナ:0 ニ:1 ブ:1 ン:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 何分 (ナニブン) acc=0"
+  },
+  {
+    "id": "gh_nanbun",
+    "category": "ginza_homographs_counters",
+    "text": "何分の一ですか。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "何分 ナンブン acc=1",
+        "expected": "ナ:1 ン:0 ブ:0 ン:0"
+      }
+    ],
+    "source": "Tokyo numeral+counter phonology (NHK counter rules): 何分 (ナンブン) acc=1"
+  },
+  {
+    "id": "gh_ichiba",
+    "category": "ginza_homographs_counters",
+    "text": "朝の市場で新鮮な魚を買った。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "市場 イチバ acc=1",
+        "expected": "イ:1 チ:0 バ:0 デ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 市場 (イチバ) acc=1"
+  },
+  {
+    "id": "gh_shiraga",
+    "category": "ginza_homographs_counters",
+    "text": "最近白髪が増えてきた。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "白髪 シラガ odaka 3",
+        "expected": "シ:0 ラ:1 ガ:1 ガ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 白髪 (シラガ) acc=3"
+  },
+  {
+    "id": "gh_konnichi_nippon",
+    "category": "ginza_homographs_counters",
+    "text": "今日の日本経済を支えているのは中小企業だ。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "今日 コンニチ acc=1",
+        "expected": "コ:1 ン:0 ニ:0 チ:0 ノ:0"
+      },
+      {
+        "desc": "日本 ニッポン acc=3",
+        "expected": "ニ:0 ッ:1 ポ:1 ン:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 今日 (コンニチ) acc=1; 日本 (ニッポン) acc=3"
+  },
+  {
+    "id": "gh_hitoke",
+    "category": "ginza_homographs_counters",
+    "text": "人気のない道を一人で歩くのは危ない。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "人気 ヒトケ heiban 0",
+        "expected": "ヒ:0 ト:1 ケ:1 ノ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 人気 (ヒトケ) acc=0"
+  },
+  {
+    "id": "gh_kamite",
+    "category": "ginza_homographs_counters",
+    "text": "役者が舞台の上手から登場した。",
+    "ginza_source": "recorded",
+    "checks": [
+      {
+        "desc": "上手 カミテ heiban 0",
+        "expected": "カ:0 ミ:1 テ:1 カ:1 ラ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 上手 (カミテ) acc=0,3 (primary 0)"
+  },
+  {
+    "id": "gh_synth_juppun_wait",
+    "category": "ginza_homographs_counters",
+    "text": "十分待ってください。",
+    "ginza_source": "synthetic",
+    "ginza_tokens": [
+      [
+        "十",
+        "ジュッ",
+        "名詞,数詞,*"
+      ],
+      [
+        "分",
+        "プン",
+        "接尾辞,名詞的,助数詞"
+      ],
+      [
+        "待っ",
+        "マッ",
+        "動詞,一般,*"
+      ],
+      [
+        "て",
+        "テ",
+        "助詞,接続助詞,*"
+      ],
+      [
+        "ください",
+        "クダサイ",
+        "動詞,非自立可能,*"
+      ],
+      [
+        "。",
+        "",
+        "補助記号,句点,*"
+      ]
+    ],
+    "checks": [
+      {
+        "desc": "十分 (10 min) ジュップン acc=1",
+        "expected": "ジュ:1 ッ:0 プ:0 ン:0"
+      }
+    ],
+    "source": "Tokyo numeral+counter phonology (NHK counter rules): 十分 (ジュップン) acc=1"
+  },
+  {
+    "id": "gh_synth_ichigyou_copy",
+    "category": "ginza_homographs_counters",
+    "text": "一行だけ書き直す。",
+    "ginza_source": "synthetic",
+    "ginza_tokens": [
+      [
+        "一",
+        "イチ",
+        "名詞,数詞,*"
+      ],
+      [
+        "行",
+        "ギョウ",
+        "名詞,普通名詞,助数詞可能"
+      ],
+      [
+        "だけ",
+        "ダケ",
+        "助詞,副助詞,*"
+      ],
+      [
+        "書き直す",
+        "カキナオス",
+        "動詞,一般,*"
+      ],
+      [
+        "。",
+        "",
+        "補助記号,句点,*"
+      ]
+    ],
+    "checks": [
+      {
+        "desc": "一行 (one line) イチギョウ acc=2",
+        "expected": "イ:0 チ:1 ギョ:0 ウ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 一行 (イチギョウ) acc=2"
+  },
+  {
+    "id": "aux_okurete_shimatta",
+    "category": "verb_auxiliary_chains",
+    "text": "遅れてしまった。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "heiban + てしまった stays flat (Tokyo standard)",
+        "expected": "オ:0 ク:1 レ:1 テ:1 シ:1 マ:1 ッ:1 タ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 遅れる (オクレル) acc=0 + Tokyo auxiliary-verb merging (heiban + てしまった stays flat)"
+  },
+  {
+    "id": "aux_wasurete_shimatta",
+    "category": "verb_auxiliary_chains",
+    "text": "忘れてしまった。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "heiban + てしまった stays flat (Tokyo standard)",
+        "expected": "ワ:0 ス:1 レ:1 テ:1 シ:1 マ:1 ッ:1 タ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 忘れる (ワスレル) acc=0 + Tokyo auxiliary-verb merging (heiban + てしまった stays flat)"
+  },
+  {
+    "id": "aux_benkyou_shite_shimatta",
+    "category": "verb_auxiliary_chains",
+    "text": "勉強してしまった。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "サ変 heiban + てしまった stays flat (Tokyo standard)",
+        "expected": "ベ:0 ン:1 キョ:1 オ:1 シ:1 テ:1 シ:1 マ:1 ッ:1 タ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 勉強 (ベンキョウ) acc=0 + Tokyo auxiliary-verb merging (heiban + てしまった stays flat)"
+  },
+  {
+    "id": "aux_motte_ikimashou",
+    "category": "verb_auxiliary_chains",
+    "text": "持っていきましょう。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "kifuku + ていきましょう stays low after drop (Tokyo standard)",
+        "expected": "モ:1 ッ:0 テ:0 イ:0 キ:0 マ:0 ショ:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 持つ (モツ) acc=1 + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_oyoide_imashita",
+    "category": "verb_auxiliary_chains",
+    "text": "泳いでいました。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "kifuku + でいました stays low after drop (Tokyo standard)",
+        "expected": "オ:0 ヨ:1 イ:0 デ:0 イ:0 マ:0 シ:0 タ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 泳ぐ (オヨグ) acc=2 + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_futte_imasu",
+    "category": "verb_auxiliary_chains",
+    "text": "雨が降っています。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "降って + います stays low after drop (Tokyo standard)",
+        "expected": "フ:1 ッ:0 テ:0 イ:0 マ:0 ス:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 降る (フル) acc=1 + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_tabete_inai",
+    "category": "verb_auxiliary_chains",
+    "text": "まだ食べていない。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "食べて + いない stays low after drop (Tokyo standard)",
+        "expected": "タ:1 ベ:0 テ:0 イ:0 ナ:0 イ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 食べる (タベル) acc=2 (て-form タ↓ベテ) + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_tabete_shimatta",
+    "category": "verb_auxiliary_chains",
+    "text": "食べてしまった。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "kifuku + てしまった stays low after drop (Tokyo standard)",
+        "expected": "タ:1 ベ:0 テ:0 シ:0 マ:0 ッ:0 タ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 食べる (タベル) acc=2 (て-form タ↓ベテ) + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_tabete_miru",
+    "category": "verb_auxiliary_chains",
+    "text": "食べてみる。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "kifuku + てみる stays low after drop (Tokyo standard)",
+        "expected": "タ:1 ベ:0 テ:0 ミ:0 ル:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 食べる (タベル) acc=2 (て-form タ↓ベテ) + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_kaite_oku",
+    "category": "verb_auxiliary_chains",
+    "text": "書いておく。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "kifuku + ておく stays low after drop (Tokyo standard)",
+        "expected": "カ:1 イ:0 テ:0 オ:0 ク:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 書く (カク) acc=1 + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_futte_kita",
+    "category": "verb_auxiliary_chains",
+    "text": "降ってきた。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "kifuku + てきた stays low after drop (Tokyo standard)",
+        "expected": "フ:1 ッ:0 テ:0 キ:0 タ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 降る (フル) acc=1 + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_kaite_aru",
+    "category": "verb_auxiliary_chains",
+    "text": "書いてある。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "kifuku + てある stays low after drop (Tokyo standard)",
+        "expected": "カ:1 イ:0 テ:0 ア:0 ル:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 書く (カク) acc=1 + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_kaette_itta",
+    "category": "verb_auxiliary_chains",
+    "text": "彼は帰っていった。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "帰って + いった stays low after drop (Tokyo standard)",
+        "expected": "カ:1 エ:0 ッ:0 テ:0 イ:0 ッ:0 タ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 帰る (カエル) acc=1 + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "aux_yonde_miru_to",
+    "category": "verb_auxiliary_chains",
+    "text": "読んでみるとわかる。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "読んで + みると stays low after drop (Tokyo standard)",
+        "expected": "ヨ:1 ン:0 デ:0 ミ:0 ル:0 ト:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 読む (ヨム) acc=1 + Tokyo auxiliary-verb merging (kifuku stays low after drop)"
+  },
+  {
+    "id": "cn_asagohan",
+    "category": "compounds_and_nouns",
+    "text": "朝ご飯を食べた。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "朝ご飯 compound acc=3",
+        "expected": "ア:0 サ:1 ゴ:1 ハ:0 ン:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 朝ご飯 (アサゴハン) acc=3"
+  },
+  {
+    "id": "cn_hirugohan",
+    "category": "compounds_and_nouns",
+    "text": "昼ご飯を食べた。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "昼ご飯 compound acc=3",
+        "expected": "ヒ:0 ル:1 ゴ:1 ハ:0 ン:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 昼ご飯 (ヒルゴハン) acc=3"
+  },
+  {
+    "id": "cn_bangohan",
+    "category": "compounds_and_nouns",
+    "text": "晩ご飯を食べた。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "晩ご飯 compound acc=3",
+        "expected": "バ:0 ン:1 ゴ:1 ハ:0 ン:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 晩ご飯 (バンゴハン) acc=3"
+  },
+  {
+    "id": "cn_yomikata",
+    "category": "compounds_and_nouns",
+    "text": "下線部の漢字の読み方を書きなさい。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "読み方 Kanjium acc=3",
+        "expected": "ヨ:0 ミ:1 カ:1 タ:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 読み方 (ヨミカタ) acc=3,0 (primary 3)"
+  },
+  {
+    "id": "cn_shikousakugo",
+    "category": "compounds_and_nouns",
+    "text": "試行錯誤を繰り返す。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "試行錯誤 Kanjium acc=4",
+        "expected": "シ:0 コ:1 オ:1 サ:1 ク:0 ゴ:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 試行錯誤 (シコウサクゴ) acc=4"
+  },
+  {
+    "id": "cn_ichigoichie",
+    "category": "compounds_and_nouns",
+    "text": "一期一会を大切にする。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "一期一会 Kanjium acc=2",
+        "expected": "イ:0 チ:1 ゴ:0 イ:0 チ:0 エ:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 一期一会 (イチゴイチエ) acc=2"
+  },
+  {
+    "id": "cn_bijutsukan",
+    "category": "compounds_and_nouns",
+    "text": "美術館に行く。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "美術館 Kanjium acc=3",
+        "expected": "ビ:0 ジュ:1 ツ:1 カ:0 ン:0 ニ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 美術館 (ビジュツカン) acc=3"
+  },
+  {
+    "id": "cn_shorui_ni_wa",
+    "category": "compounds_and_nouns",
+    "text": "書類にはR6.4.1と記入してください。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "書類には particle-chain acc=4 preserved",
+        "expected": "ショ:0 ル:1 イ:1 ニ:1 ワ:0"
+      }
+    ],
+    "source": "OpenJTalk/Tokyo particle-chain phonology: 書類には (ショルイニワ) acc=4 preserved (Kanjium 書類 acc=0)"
+  },
+  {
+    "id": "cn_getsumatsu_ni_wa",
+    "category": "compounds_and_nouns",
+    "text": "月末には、グラフで支出の傾向を確認することもできます。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "月末には particle-chain acc=5 preserved",
+        "expected": "ゲ:0 ツ:1 マ:1 ツ:1 ニ:1 ワ:0"
+      }
+    ],
+    "source": "OpenJTalk/Tokyo particle-chain phonology: 月末には (ゲツマツニワ) acc=5 preserved (Kanjium 月末 acc=0)"
+  },
+  {
+    "id": "cn_toshokan",
+    "category": "compounds_and_nouns",
+    "text": "図書館に行く。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "図書館 acc=2 preserved",
+        "expected": "ト:0 ショ:1 カ:0 ン:0 ニ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 図書館 (トショカン) acc=2"
+  },
+  {
+    "id": "cn_eiga",
+    "category": "compounds_and_nouns",
+    "text": "昨日、友達と映画を見に行きました。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "映画 Kanjium primary acc=1",
+        "expected": "エ:1 エ:0 ガ:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 映画 (エイガ) acc=1,0 (primary 1)"
+  },
+  {
+    "id": "cn_tenkiyohou",
+    "category": "compounds_and_nouns",
+    "text": "明日の天気予報を見ました。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "天気予報 acc=4 preserved",
+        "expected": "テ:0 ン:1 キ:1 ヨ:1 ホ:0 ウ:0 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 天気予報 (テンキヨホウ) acc=4"
+  },
+  {
+    "id": "cn_chikatetsu",
+    "category": "compounds_and_nouns",
+    "text": "地下鉄で駅まで行きます。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "地下鉄 heiban 0 preserved",
+        "expected": "チ:0 カ:1 テ:1 ツ:1 デ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 地下鉄 (チカテツ) acc=0"
+  },
+  {
+    "id": "cn_shinkansen",
+    "category": "compounds_and_nouns",
+    "text": "新幹線に乗る。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "新幹線 acc=3 preserved",
+        "expected": "シ:0 ン:1 カ:1 ン:0 セ:0 ン:0 ニ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 新幹線 (シンカンセン) acc=3"
+  },
+  {
+    "id": "cn_daigakusei",
+    "category": "compounds_and_nouns",
+    "text": "大学生です。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "大学生 acc=3 preserved",
+        "expected": "ダ:0 イ:1 ガ:1 ク:0 セ:0 エ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 大学生 (ダイガクセイ) acc=3,4 (primary 3)"
+  },
+  {
+    "id": "cn_hikouki",
+    "category": "compounds_and_nouns",
+    "text": "飛行機で旅行する。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "飛行機 acc=2 preserved",
+        "expected": "ヒ:0 コ:1 オ:0 キ:0 デ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 飛行機 (ヒコウキ) acc=2"
+  },
+  {
+    "id": "para_medium_parity",
+    "category": "paragraphs_no_regression",
+    "text": "今日はいい天気ですね。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "medium parity exact",
+        "expected": "キョ:1 オ:0 ワ:0 イ:0 イ:1 テ:1 ン:0 キ:0 デ:0 ス:0 ネ:0 .:0"
+      }
+    ],
+    "source": "AivisSpeech Engine rev 38c52df parity fixture (medium)"
+  },
+  {
+    "id": "para_weather",
+    "category": "paragraphs_no_regression",
+    "text": "今日は朝から雨が降っています。午後には止むそうですが、念のため傘を持って出かけましょう。夜は少し冷え込むので、上着もあると安心です。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "降っています stays low after drop (Tokyo standard)",
+        "expected": "フ:1 ッ:0 テ:0 イ:0 マ:0 ス:0"
+      },
+      {
+        "desc": "出かけましょう preserved",
+        "expected": "デ:0 カ:1 ケ:1 マ:1 ショ:1 オ:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 降る (フル) acc=1 + Tokyo auxiliary-verb merging; 出かける (デカケル) acc=0 + ましょう"
+  },
+  {
+    "id": "para_bookstore",
+    "category": "paragraphs_no_regression",
+    "text": "昨日の夕方、駅前の小さな本屋で古い地図の本を見つけました。思わず時間を忘れて読みふけってしまいました。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "読みふけってしまいました stays low after drop (Tokyo standard)",
+        "expected": "ヨ:0 ミ:1 フ:1 ケ:1 ッ:0 テ:0 シ:0 マ:0 イ:0 マ:0 シ:0 タ:0"
+      },
+      {
+        "desc": "古い地図の本 preserved",
+        "expected": "フ:0 ル:1 イ:0 チ:1 ズ:0 ノ:0 ホ:1 ン:0 オ:0"
+      }
+    ],
+    "source": "Tokyo auxiliary-verb merging: 読みふける (kifuku) + てしまいました stays low after drop; OpenJTalk 古い地図の本 preserved"
+  },
+  {
+    "id": "para_folktale",
+    "category": "paragraphs_no_regression",
+    "text": "昔々、ある村に正直なおじいさんと欲張りなおじいさんが住んでいました。声のする方へ近づいてみると、一匹の白い犬がけがをして倒れていたのです。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "住んでいました stays low after drop (Tokyo standard)",
+        "expected": "ス:1 ン:0 デ:0 イ:0 マ:0 シ:0 タ:0"
+      },
+      {
+        "desc": "近づいてみると stays low after drop (Tokyo standard)",
+        "expected": "チ:0 カ:1 ズ:1 イ:0 テ:0 ミ:0 ル:0 ト:0"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 住む (スム) acc=1 + Tokyo auxiliary-verb merging; 近づく (kifuku) + てみると stays low after drop"
+  },
+  {
+    "id": "para_recipe",
+    "category": "paragraphs_no_regression",
+    "text": "まず、玉ねぎを薄切りにして、弱火でじっくりと炒めます。色が変わってきたら、トマト缶とスパイスを加えて、二十分ほど煮込んでください。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "トマト缶 compound preserved",
+        "expected": "ト:0 マ:1 ト:1 カ:0 ン:0 ト:0"
+      },
+      {
+        "desc": "変わってきたら preserved",
+        "expected": "カ:0 ワ:1 ッ:1 テ:1 キ:1 タ:0 ラ:0"
+      }
+    ],
+    "source": "OpenJTalk/Tokyo compound and auxiliary phonology: トマト缶 acc=3 and 変わってきたら preserved"
+  },
+  {
+    "id": "para_yoji",
+    "category": "paragraphs_no_regression",
+    "text": "一石二鳥の方法を考え、試行錯誤を繰り返した。",
+    "ginza_source": null,
+    "checks": [
+      {
+        "desc": "試行錯誤 fixed to acc=4",
+        "expected": "シ:0 コ:1 オ:1 サ:1 ク:0 ゴ:0 オ:0"
+      },
+      {
+        "desc": "一石二鳥 Kanjium primary acc=0",
+        "expected": "イ:0 ッ:1 セ:1 キ:1 ニ:1 チョ:1 オ:1 ノ:1"
+      }
+    ],
+    "source": "Kanjium CC BY-SA 4.0: 試行錯誤 (シコウサクゴ) acc=4; 一石二鳥 (イッセキニチョウ) acc=0,5 (primary 0)"
+  }
+]

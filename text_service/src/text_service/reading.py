@@ -25,12 +25,13 @@ number/counter phonology) but no pitch accent. OpenJTalk gives readings and acce
    and the difference survives as sound: the pronunciation derived from GiNZA's reading (step 3) differs from
    OpenJTalk's `pron` in sound() (OpenJTalk keeps base readings such as ホオ or ニジュウ+フン in `read` and applies
    the sound changes in `pron`).
-3. Replacement, through pyopenjtalk's own NJD interface: the GiNZA reading (as hiragana) is run through
-   pyopenjtalk.run_frontend. Its nodes give the pronunciation (`pron`, with OpenJTalk's long-vowel / particle
-   rules) and the mora count. Accent rule: if the reading is one dictionary word, that word's accent (`acc`) is used;
-   if it splits into several nodes, the original word's accent is kept when its mora count is unchanged and in range,
-   otherwise 0 (heiban). The group's NJD nodes are merged into one node carrying the first node's part of speech and
-   chain flags; `read` = the GiNZA reading. make_label() then derives the accent phrases from the edited features.
+3. Replacement, through pyopenjtalk's own NJD interface: unchanged leading/trailing accent phrases in multi-node
+   OpenJTalk spans (such as 鹿の in 鹿の角) are preserved so kanji alignment, phrase structure, and word2ph stay intact.
+   For the changed span, the GiNZA reading (as hiragana) is run through pyopenjtalk.run_frontend for `pron` and
+   `mora_size`. Accent priority: (1) AccentLexicon lookup on (surface, reading, pos) (Kanjium CC BY-SA 4.0 plus
+   numeral+counter phonology), (2) single-node pyopenjtalk accent, (3) safe heiban (0) fallback without copying the
+   misread homograph's accent. `read` = the GiNZA reading, `string` = original kanji surface. make_label() then derives
+   the accent phrases from the edited features.
 No label strings are built by hand. ginza-server's `pronunciation=true` flag is not used: it only respells
 particles (は -> ワ, へ -> エ) and a few set phrases, which OpenJTalk's `pron` already does.
 """
@@ -49,6 +50,7 @@ import jaconv
 import pyopenjtalk
 from style_bert_vits2.nlp.japanese.mora_list import MORA_KATA_TO_MORA_PHONEMES
 
+from text_service.lexicon import AccentLexicon, get_default_lexicon
 from text_service.pipeline import NjdHook
 
 logger = logging.getLogger(__name__)
@@ -192,17 +194,25 @@ def njd_spans(njd: list[dict], text: str) -> list[tuple[int, int]]:
     return spans
 
 
-def _replacement(reading: str, nodes: list[dict]) -> tuple[str, int, int]:
-    """pron, mora_size, acc for a group read as `reading` (katakana)."""
+def _replacement(
+    reading: str,
+    nodes: list[dict],
+    surface: str = "",
+    pos: str = "",
+    lexicon: AccentLexicon | None = None,
+) -> tuple[str, int, int]:
     sub = pyopenjtalk.run_frontend(jaconv.kata2hira(reading))
     pron = "".join(n["pron"] for n in sub)
     mora = sum(int(n["mora_size"]) for n in sub)
+    lex = lexicon if lexicon is not None else get_default_lexicon()
+    if surface:
+        lex_acc = lex.lookup(surface, reading, pos=pos)
+        if lex_acc is not None and 0 <= lex_acc <= mora:
+            return pron, mora, lex_acc
     if len(sub) == 1:
         acc = int(sub[0]["acc"])
     else:
-        orig_mora = sum(int(n["mora_size"]) for n in nodes)
-        orig_acc = int(nodes[0]["acc"])
-        acc = orig_acc if orig_mora == mora and 0 <= orig_acc <= mora else 0
+        acc = 0
     return pron, mora, acc
 
 
@@ -241,7 +251,88 @@ def _skip_reason(gtext: str, start: int, end: int, toks: list[GinzaToken]) -> st
     return "split by GiNZA"
 
 
-def correct_njd(norm_text: str, njd: list[dict], tokens: list[GinzaToken]) -> tuple[list[dict], list[Correction]]:
+_TRIMMABLE_HEAD_POS = frozenset({"名詞", "動詞", "形容詞", "副詞", "連体詞"})
+
+
+def _read_prefix_match(rem_read: str, piece_read: str) -> int | None:
+    n = len(piece_read)
+    if not piece_read or len(rem_read) <= n:
+        return None
+    if rem_read.startswith(piece_read) or sound(rem_read[:n]) == sound(piece_read):
+        return n
+    return None
+
+
+def _read_suffix_match(rem_read: str, piece_read: str) -> int | None:
+    n = len(piece_read)
+    if not piece_read or len(rem_read) <= n:
+        return None
+    if rem_read.endswith(piece_read) or sound(rem_read[-n:]) == sound(piece_read):
+        return n
+    return None
+
+
+def _trim_unchanged_edges(
+    nodes: list[dict],
+    spans: list[tuple[int, int]],
+    g_read: str,
+) -> tuple[list[dict], list[dict], list[dict], tuple[int, int], str]:
+    left = 0
+    right = len(nodes)
+    rem_read = g_read
+
+    while right - left > 1:
+        head = nodes[left]
+        if head["pos"] not in _TRIMMABLE_HEAD_POS or head["pos_group1"] == "数":
+            break
+        p_end = left + 1
+        while p_end < right and nodes[p_end]["chain_flag"] == 1:
+            p_end += 1
+        if p_end >= right:
+            break
+        if spans[p_end - 1][1] <= spans[left][0] or spans[p_end - 1][1] >= spans[right - 1][1]:
+            break
+        piece_read = "".join(n["read"] for n in nodes[left:p_end])
+        matched = _read_prefix_match(rem_read, piece_read)
+        if matched is None:
+            break
+        rem_read = rem_read[matched:]
+        left = p_end
+
+    while right - left > 1:
+        tail = nodes[right - 1]
+        if tail["pos"] == "助詞" and spans[right - 1][0] > spans[left][0] and spans[right - 1][1] > spans[right - 1][0]:
+            matched = _read_suffix_match(rem_read, tail["read"])
+            if matched is not None:
+                rem_read = rem_read[:-matched]
+                right -= 1
+                continue
+        p_start = right - 1
+        while p_start > left and nodes[p_start]["chain_flag"] == 1:
+            p_start -= 1
+        if p_start <= left:
+            break
+        head = nodes[p_start]
+        if head["pos"] not in _TRIMMABLE_HEAD_POS or head["pos_group1"] == "数":
+            break
+        if spans[p_start][0] <= spans[left][0] or spans[right - 1][1] <= spans[p_start][0]:
+            break
+        piece_read = "".join(n["read"] for n in nodes[p_start:right])
+        matched = _read_suffix_match(rem_read, piece_read)
+        if matched is None:
+            break
+        rem_read = rem_read[:-matched]
+        right = p_start
+
+    return nodes[:left], nodes[left:right], nodes[right:], (spans[left][0], spans[right - 1][1]), rem_read
+
+
+def correct_njd(
+    norm_text: str,
+    njd: list[dict],
+    tokens: list[GinzaToken],
+    lexicon: AccentLexicon | None = None,
+) -> tuple[list[dict], list[Correction]]:
     """The NJD features with GiNZA's readings applied (module docstring), and the corrections."""
     gtext = ginza_text(norm_text)
     o_spans = njd_spans(njd, norm_text)
@@ -262,21 +353,27 @@ def correct_njd(norm_text: str, njd: list[dict], tokens: list[GinzaToken]) -> tu
         start, end = o_spans[i][0], o_spans[j][1]
         toks = [t for t, s in zip(tokens, g_spans) if s[0] >= start and s[1] <= end and s[1] > s[0]]
         nodes = njd[i : j + 1]
-        surface = norm_text[start:end]
         o_read = "".join(n["read"] for n in nodes)
         g_read = "".join(t.reading for t in toks)
         reason = _skip_reason(gtext, start, end, toks)
-        if (
-            reason is None
-            and g_read != o_read
-            and sound((rep := _replacement(g_read, nodes))[0]) != sound("".join(n["pron"] for n in nodes))
-        ):
-            pron, mora, acc = rep
-            merged = dict(nodes[0])
-            merged.update(string=surface, read=g_read, pron=pron, mora_size=mora, acc=acc,
-                          orig=surface)
-            out.append(merged)
-            fixes.append(Correction(surface, o_read, g_read, pron, acc))
+        if reason is None and g_read != o_read:
+            prefix, mid_nodes, suffix, (m_start, m_end), mid_g_read = _trim_unchanged_edges(
+                nodes, o_spans[i : j + 1], g_read
+            )
+            mid_surface = norm_text[m_start:m_end]
+            mid_o_read = "".join(n["read"] for n in mid_nodes)
+            pos = toks[0].pos if len(toks) == 1 else f"{mid_nodes[0]['pos']},{mid_nodes[0]['pos_group1']}"
+            rep = _replacement(mid_g_read, mid_nodes, surface=mid_surface, pos=pos, lexicon=lexicon)
+            if sound(rep[0]) != sound("".join(n["pron"] for n in mid_nodes)):
+                pron, mora, acc = rep
+                merged = dict(mid_nodes[0])
+                merged.update(string=mid_surface, read=mid_g_read, pron=pron, mora_size=mora, acc=acc, orig=mid_surface)
+                out.extend(prefix)
+                out.append(merged)
+                out.extend(suffix)
+                fixes.append(Correction(mid_surface, mid_o_read, mid_g_read, pron, acc))
+            else:
+                out.extend(nodes)
         else:
             out.extend(nodes)
         i = j + 1

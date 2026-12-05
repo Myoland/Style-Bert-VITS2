@@ -1,0 +1,30 @@
+Third-Party Data and Attribution Notices
+========================================
+
+Kanjium Pitch Accent Dictionary
+-------------------------------
+File: src/text_service/data/kanjium_accents.tsv.gz
+
+This package includes Japanese pitch-accent data compiled from the Kanjium
+project's pitch accent dictionary (`data/source_files/raw/accents.txt`):
+
+  Source:  https://github.com/mifunetoshiro/kanjium
+  Creator: Uros O. (mifunetoshiro) and Kanjium contributors
+  License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+           https://creativecommons.org/licenses/by-sa/4.0/
+
+Attribution notice per the Kanjium project:
+  "The pitch accent notation, verb particle data, phonetics, homonyms and other
+  additions or modifications to EDICT, KANJIDIC or KRADFILE were provided by
+  Uros O. through his free database."
+
+Modifications made when compiling `src/text_service/data/kanjium_accents.tsv.gz`
+(via `tools/build_accent_table.py`):
+  - Surface strings are NFKC-normalized (converting fullwidth ASCII/digits to
+    halfwidth while preserving Japanese characters).
+  - Hiragana readings are converted to katakana (left empty when identical to
+    the normalized surface) and all POS tags and accent numbers are preserved.
+  - The compiled TSV is stored in gzip-compressed form.
+
+The compiled data file `src/text_service/data/kanjium_accents.tsv.gz` remains
+licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).

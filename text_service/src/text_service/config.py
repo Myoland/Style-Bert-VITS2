@@ -26,3 +26,4 @@ class Settings:
     ginza_url: str = field(default_factory=lambda: _env("GINZA_URL", ""))
     ginza_default: bool = field(default_factory=lambda: _env("GINZA_DEFAULT", "1") == "1")
     ginza_timeout_s: float = field(default_factory=lambda: float(_env("GINZA_TIMEOUT_S", "2.0")))
+    prosody_default: bool = field(default_factory=lambda: _env("PROSODY_DEFAULT", "1") == "1")

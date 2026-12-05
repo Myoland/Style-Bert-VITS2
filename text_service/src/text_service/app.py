@@ -6,7 +6,7 @@ import asyncio
 import logging
 import time
 from contextlib import asynccontextmanager
-from typing import Annotated
+from typing import Annotated, Literal
 
 import httpx
 from fastapi import FastAPI, HTTPException
@@ -14,6 +14,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from style_bert_vits2.nlp.japanese.normalizer import normalize_text
 
+from text_service.accent import compose_hooks, make_prosody_hook
 from text_service.analyzer import Analyzer
 from text_service.config import Settings
 from text_service.reading import Correction, GinzaClient, make_hook
@@ -28,6 +29,8 @@ class AnalyzeRequest(BaseModel):
         900, description="phonemes per chunk at most (with blanks); longer text is split on sentence boundaries")
     reading_correction: bool | None = Field(
         None, description="correct OpenJTalk readings with GiNZA (ginza-server); default from config")
+    prosody_correction: bool | None = Field(
+        None, description="repair compound and standalone noun pitch accents via Kanjium; default from config")
 
 
 class Chunk(BaseModel):
@@ -44,6 +47,7 @@ class AnalyzeResponse(BaseModel):
     chunks: list[Chunk]
     reading_correction: str  # off / applied / fallback
     reading_fixes: int
+    prosody_correction: Literal["applied", "off"] = "off"
     frontend_ms: float
 
 
@@ -90,7 +94,7 @@ def create_app(settings: Settings | None = None, analyzer: Analyzer | None = Non
             raise HTTPException(413, f"text longer than {settings.max_text_chars} characters")
         t0 = time.perf_counter()
         fixes: list[Correction] = []
-        hook = None
+        reading_hook = None
         reading = "off"
         # Default (request does not say): on whenever a ginza-server is configured.
         wanted = req.reading_correction if req.reading_correction is not None else (settings.ginza_default and ginza is not None)
@@ -102,16 +106,25 @@ def create_app(settings: Settings | None = None, analyzer: Analyzer | None = Non
                 norm = normalize_text(text)
                 try:
                     tokens = await ginza.tokens(norm)
-                    hook = make_hook(norm, tokens, fixes)
+                    reading_hook = make_hook(norm, tokens, fixes)
                     reading = "applied"
                 except (httpx.HTTPError, ValueError) as e:
                     reading = "fallback"
                     logger.warning("ginza-server unavailable (%s: %s): OpenJTalk readings only", type(e).__name__, e)
+
+        prosody_enabled = (
+            req.prosody_correction if req.prosody_correction is not None else settings.prosody_default
+        )
+        prosody_hook = make_prosody_hook() if prosody_enabled else None
+        prosody_status: Literal["applied", "off"] = "applied" if prosody_hook is not None else "off"
+        hook = compose_hooks(reading_hook, prosody_hook)
+
         inputs = await asyncio.wrap_future(analyzer.submit(text, req.add_blank, req.max_phonemes, hook))
         chunks = [Chunk(text=i.text, norm_text=i.norm_text, phonemes=i.phonemes.tolist(), tones=i.tones.tolist(),
                         languages=i.languages.tolist(), word2ph=i.word2ph.tolist(),
                         bert_input_ids=i.bert_input_ids.tolist()) for i in inputs]
         return AnalyzeResponse(chunks=chunks, reading_correction=reading, reading_fixes=len(fixes),
+                               prosody_correction=prosody_status,
                                frontend_ms=round((time.perf_counter() - t0) * 1e3, 1))
 
     return app

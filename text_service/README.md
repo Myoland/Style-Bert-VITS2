@@ -34,8 +34,10 @@ curl -s -H 'content-type: application/json' -d '{"text":"今日はいい天気�
 
 `POST /analyze` JSON: `text` (required, <= `MAX_TEXT_CHARS`), `add_blank` (the voice's `data.add_blank`, default true),
 `max_phonemes` (per chunk, default 900; longer text is split on sentence, then clause boundaries), `reading_correction`
-(GiNZA; default from config). Returns `chunks` (each: `text`, `norm_text`, `phonemes`, `tones`, `languages`, `word2ph`,
-`bert_input_ids`), `reading_correction` (off / applied / fallback), `reading_fixes`, `frontend_ms`.
+(GiNZA; default from config), `prosody_correction` (Kanjium compound and standalone noun pitch-accent repair; default
+from config). Returns `chunks` (each: `text`, `norm_text`, `phonemes`, `tones`, `languages`, `word2ph`,
+`bert_input_ids`), `reading_correction` (off / applied / fallback), `reading_fixes`, `prosody_correction`
+(applied / off), `frontend_ms`.
 Errors: 422 (bad request), 413 (text too long), 503 (loading).
 `GET /health`: status, load time, GiNZA state.
 
@@ -48,6 +50,7 @@ Errors: 422 (bad request), 413 (text too long), 503 (loading).
 | `TEXT_SERVICE_GINZA_URL` | (empty) | ginza-server base URL; empty = no correction |
 | `TEXT_SERVICE_GINZA_DEFAULT` | 1 | correction when the request does not say (only when `GINZA_URL` is set); 0 = off unless asked |
 | `TEXT_SERVICE_GINZA_TIMEOUT_S` | 2.0 | after a failure / timeout the request uses OpenJTalk readings (logged) |
+| `TEXT_SERVICE_PROSODY_DEFAULT` | 1 | prosody / pitch-accent correction when the request does not say; 0 = off unless asked |
 | `TEXT_SERVICE_HOST`, `TEXT_SERVICE_PORT` | 0.0.0.0, 8101 | |
 
 ## Development (Python 3.11, uv)
@@ -71,5 +74,8 @@ uv run python tools/bench_frontend.py [N]
 
 GNU Affero General Public License v3.0 (`../LICENSE`), as Style-Bert-VITS2. `src/text_service/pipeline.py` and
 `src/text_service/dictionary.py` re-implement parts of the AivisSpeech Engine (GNU LGPL v3.0, `../LGPL_LICENSE`).
+Bundled pitch-accent data (`src/text_service/data/kanjium_accents.tsv.gz`) is compiled from the
+[Kanjium](https://github.com/mifunetoshiro/kanjium) pitch accent dictionary by Uros O. (mifunetoshiro) and
+contributors, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (see `NOTICE`).
 Data mounted at run time: the JP-BERT tokenizer files (CC BY-SA 4.0, from `ku-nlp/deberta-v2-large-japanese-char-wwm`)
 and the Engine's OpenJTalk user dictionaries (each with its own license).
